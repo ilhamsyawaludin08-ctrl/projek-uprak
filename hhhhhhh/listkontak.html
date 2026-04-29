@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Kontak</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ff0000;
+            margin: 0;
+            padding: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #000000;
+        }
+
+        .container {
+            background-color: #00ff77;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(184, 255, 4, 0.1);
+            width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #000000;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #0062ff;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0026ff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff0000;
+        }
+
+        ul {
+            padding-left: 0;
+            list-style-type: none;
+            margin-top: 20px;
+        }
+
+        li {
+            background-color: #f4f4f4;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        li:hover {
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background-color: #0026ff;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>List Kontak</h1>
+
+        <!-- Input Pencarian Kontak -->
+        <input type="text" id="search" placeholder="Cari Kontak" oninput="cariKontak()">
+        
+        <!-- Input untuk menambah kontak -->
+        <input type="text" id="nama" placeholder="Nama Kontak">
+        <input type="text" id="nomor" placeholder="Nomor Telepon">
+        <button onclick="tambahKontak()">Tambah Kontak</button>
+
+        <ul id="kontakList">
+           
+        </ul>
+    </div>
+
+    <script>
+        let kontakList = []; 
+        let kontakListFiltered = []; 
+
+        
+        function tambahKontak() {
+            const nama = document.getElementById("nama").value;
+            const nomor = document.getElementById("nomor").value;
+
+            if (nama === "" || nomor === "") {
+                alert("Nama dan Nomor Telepon tidak boleh kosong!");
+                return;
+            }
+
+            kontakList.push({ nama: nama, nomor: nomor });
+            kontakListFiltered = [...kontakList]; 
+            tampilkanKontak();
+
+            document.getElementById("nama").value = "";
+            document.getElementById("nomor").value = "";
+        }
+
+       
+        function tampilkanKontak() {
+            const ul = document.getElementById("kontakList");
+            ul.innerHTML = "";
+
+            kontakListFiltered.forEach((kontak, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <span><strong>${kontak.nama}</strong> - ${kontak.nomor}</span>
+                    <button class="delete-btn" onclick="hapusKontak(${index})">Hapus</button>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        
+        function hapusKontak(index) {
+            kontakList.splice(index, 1); 
+            kontakListFiltered = [...kontakList]; 
+            tampilkanKontak(); 
+        }
+
+      
+        function cariKontak() {
+            const searchValue = document.getElementById("search").value.toLowerCase();
+
+           
+            kontakListFiltered = kontakList.filter(kontak => {
+                return kontak.nama.toLowerCase().includes(searchValue) || 
+                       kontak.nomor.includes(searchValue);
+            });
+
+            tampilkanKontak(); 
+        }
+    </script>
+
+</body>
+</html>

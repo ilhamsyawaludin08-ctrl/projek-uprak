@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Ekspresi Postfix</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-size: 16px;
+            color: #555;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        #result {
+            font-weight: bold;
+            font-size: 24px;
+            color: #007BFF;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #888;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hitung Ekspresi Postfix</h1>
+        <label for="expression">Masukkan Ekspresi Postfix:</label>
+        <input type="text" id="expression" placeholder="Contoh: 5 6 + 3 4 + *">
+        <button onclick="calculatePostfix()">Hitung</button>
+
+        <h2>Hasil: <span id="result">-</span></h2>
+
+        <p class="note">Masukkan ekspresi postfix dengan spasi antara angka dan operator.</p>
+    </div>
+
+    <script>
+        function isOperator(c) {
+            return c === '+' || c === '-' || c === '*' || c === '/';
+        }
+
+        function calculate(a, b, operator) {
+            switch (operator) {
+                case '+': return a + b;
+                case '-': return a - b;
+                case '*': return a * b;
+                case '/': return a / b;
+            }
+        }
+
+        function calculatePostfix() {
+            const expression = document.getElementById('expression').value.trim();
+            const stack = [];
+            const tokens = expression.split(' ');
+
+            for (let i = 0; i < tokens.length; i++) {
+                const token = tokens[i];
+
+                if (!isOperator(token)) {
+                    stack.push(parseInt(token));
+                } else {
+                    const b = stack.pop();
+                    const a = stack.pop();
+                    const result = calculate(a, b, token);
+                    stack.push(result);
+                }
+            }
+
+            const finalResult = stack.pop();
+            document.getElementById('result').textContent = finalResult || 'Invalid Expression';
+        }
+    </script>
+
+</body>
+</html>
